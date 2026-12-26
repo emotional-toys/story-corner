@@ -1,2 +1,74 @@
-# story-corner
-Voice narratives of adventures of forest and plush
+# Emotional Toys: Story Corner
+
+A local, early experiment in making gentle, short stories for the full Emotional Toys line with SmolLM2. Forest Creature adventures with Rhoda the Fox are one story world; Henry, Letty, Pavie, and future companions belong here too. The story seeds are original starter material and can be edited in `story-seeds.txt`. Generated stories are experiments and should be reviewed before sharing.
+
+## Run it
+
+Requires Python 3 and [Ollama](https://ollama.com/). Start Ollama if it is not already running:
+
+```bash
+ollama serve
+```
+
+In another terminal, download the model once and start the story generator:
+
+```bash
+ollama pull smollm2:360m
+cd /home/cartheur/ame/aiventure/aiventure-github/toys/story-corner
+python3 story.py
+```
+
+Enter a mood, companion, and setting when prompted. Alternatively:
+
+```bash
+python3 story.py --feeling curious --character "Henry the Bear" --place "a cosy bedroom"
+```
+
+Omit `--character` to create a Forest Creature story with Rhoda the Fox; choose any Emotional Toys companion to explore another world.
+
+## Narrate with Kokoro
+
+The existing Kokoro environment is in the separate `huggingface/emotional-toys-story-corner` folder. From this Story Corner folder, set its interpreter for the examples below:
+
+```bash
+KOKORO_PYTHON=/home/cartheur/ame/aiventure/aiventure-github/huggingface/emotional-toys-story-corner/.venv-kokoro/bin/python
+```
+
+### Henry the Bear: reusable workflow
+
+1. Review or edit `scripts/henry-the-bear.txt`. It is a working copy of the Henry story from `toys/website/docs/myth-henry-the-supertoy`; editing it does not change the website source.
+2. From this folder, run `"$KOKORO_PYTHON" narration.py`. The finished voice-only WAV appears under `recordings/`, with a new filename on each run.
+3. Listen to the recording and revise the script, voice, or speed as needed. Publish or replace website audio only after reviewing the result.
+
+For example, to try a British English voice at a slightly slower pace:
+
+```bash
+"$KOKORO_PYTHON" narration.py --voice bf_emma --speed 0.9
+```
+
+To narrate another story, provide its UTF-8 text file: `"$KOKORO_PYTHON" narration.py scripts/another-story.txt`. Voice names beginning with `a` use American English and names beginning with `b` use British English; see the [Kokoro voice list](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md). Use `--speed` from 0.5 to 2.0. The output is 24 kHz mono WAV, suitable for review or further production. This workflow creates speech only and does not change the existing AeonVoice recording or website.
+
+Choose a pacing preset with `--tone`: `neutral` (speed 1.0, no added pause), `bedtime` (0.85, 0.8 seconds), `gentle` (0.9, 0.5 seconds), or `playful` (1.1, 0.3 seconds). Pauses are added between paragraphs separated by blank lines. For example:
+
+```bash
+"$KOKORO_PYTHON" narration.py scripts/henry-the-bear.txt --tone bedtime --voice bf_emma
+"$KOKORO_PYTHON" story.py --narrate --tone gentle --speed 0.95 --paragraph-pause 0.7
+```
+
+`--speed` and `--paragraph-pause` (0 to 5 seconds) override their preset values; `--voice` selects the voice independently. These presets adjust pacing, not the model's emotional expression. Listen to the result and adjust the voice, wording, punctuation, and paragraph breaks to suit the story.
+
+### Generate a new story and narration
+
+The shared `.venv-kokoro` contains the Kokoro dependencies. To generate a story and save a narration as a WAV file in `recordings/`, run:
+
+```bash
+"$KOKORO_PYTHON" story.py --narrate
+```
+
+You can also narrate an existing UTF-8 text file with `"$KOKORO_PYTHON" narration.py path/to/story.txt`. The default English voice is `af_heart`; specify another compatible American English voice with `--voice`. The model and voice are downloaded from Hugging Face on first use and cached by Hugging Face outside this folder. Audio synthesis then runs locally. Each recording gets a new filename.
+
+If setting up on a new Linux computer, install `espeak-ng`, create a Python virtual environment, and install the CPU version of PyTorch followed by `kokoro` and `soundfile`. See the [Kokoro model card](https://huggingface.co/hexgrad/Kokoro-82M) for setup details and license information.
+
+The prompt is sent to Ollama on this computer; the model must first be downloaded. This simple prototype does not save conversations or generated stories. Ollama stores downloaded models in its own model directory, outside this folder.
+
+SmolLM2 is a small model and may repeat itself or produce inconsistent stories. Review the [model card](https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct) and its license before reuse.
