@@ -6,11 +6,22 @@ import json
 import sys
 import urllib.error
 import urllib.request
+import uuid
+from datetime import datetime
 from pathlib import Path
 from narration import add_narration_options
 
 HERE = Path(__file__).resolve().parent
 MODEL = "smollm2:360m"
+
+
+def save_story(story, directory=None):
+    directory = HERE / "stories" if directory is None else Path(directory)
+    directory.mkdir(parents=True, exist_ok=True)
+    path = directory / f"story-{datetime.now():%Y%m%d-%H%M%S}-{uuid.uuid4().hex[:8]}.txt"
+    with path.open("x", encoding="utf-8") as output:
+        output.write(story.rstrip() + "\n")
+    return path
 
 
 def main():
@@ -50,6 +61,12 @@ def main():
         print("The model returned an empty story.", file=sys.stderr)
         return 1
     print("\n" + story + "\n", flush=True)
+    try:
+        story_path = save_story(story)
+    except OSError as error:
+        print(f"Could not save the story: {error}", file=sys.stderr)
+        return 1
+    print(f"Story saved to: {story_path}", flush=True)
     if args.narrate:
         try:
             from narration import narrate

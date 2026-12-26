@@ -1,0 +1,5 @@
+# Direct dependencies verified in the existing Python 3.12 environment.
+kokoro==0.9.4
+numpy==2.5.5
+soundfile==0.14.0
+torch==2.6.0
