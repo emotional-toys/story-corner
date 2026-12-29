@@ -66,6 +66,22 @@ Choose a pacing preset with `--tone`: `neutral` (speed 1.0, no added pause), `be
 
 `--speed` and `--paragraph-pause` (0 to 5 seconds) override their preset values; `--voice` selects the voice independently. These presets adjust pacing, not the model's emotional expression. Listen to the result and adjust the voice, wording, punctuation, and paragraph breaks to suit the story.
 
+### The Star Mouse: AeonVoice character voices
+
+`scripts/star-mouse.txt` is a working copy of the prepared Fredric Brown text from `dublications/the-last-cyberneticist/readings`. The accompanying `scripts/render-star-mouse-aeonvoice.py` preserves that project's character voice assignments: Bdl (narrator), Toptygin (Mitkey), Evgeniy-Eng (Professor), Ksp (Klarloth), and Helen (Bemj). This is a separate AeonVoice workflow from Henry's Kokoro narration above.
+
+With the local AeonVoice Linux build and its voice data available, plus `ffmpeg`, run:
+
+```bash
+python3 scripts/render-star-mouse-aeonvoice.py
+```
+
+The default checkout is `../../voice/aeon-voice` relative to this folder; pass `--voice-root /path/to/aeon-voice` if needed. Output is a new MP3 under `recordings/`. Use `--source path/to/prepared.txt` to try an edited script or `--output path/to/new.mp3` to choose a new output file. Existing output files are not overwritten. The script assigns dialogue using nearby names and fallback rules, so listen for incorrect speakers and review the prepared text before sharing. Check rights before distributing the story or recording.
+
+### The Star Mouse: Kokoro character voices
+
+After setting up Kokoro above, run `OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 "$KOKORO_PYTHON" scripts/render-star-mouse-kokoro.py`. It writes a new WAV in `recordings/`. The female narrator uses `af_heart`; the four male characters use `am_puck` (Mitkey), `am_michael` (Professor and Bemj), and `am_fenrir` (Klarloth). The shared voice reflects the three male voices rated C+, the highest male tier in the Kokoro voice list. Edit the `VOICES` mapping to audition alternatives. The renderer reuses the AeonVoice script's automatic speaker assignment, which needs listening review, and takes `--source`, `--output`, `--speed`, and `--workers` options (four workers by default). A phoneme audit found that Kokoro may omit the negation in the opening sentence and “couldn’t” later in the story; correct and re-render before treating this as a faithful recording.
+
 ### Generate a new story and narration
 
 To generate a story and save a narration as a WAV file in `recordings/`, run:
@@ -81,6 +97,8 @@ See the [Kokoro model card](https://huggingface.co/hexgrad/Kokoro-82M) for setup
 The prompt is sent to Ollama on this computer; the model must first be downloaded. Each generated story is saved as a new UTF-8 file in `stories/`, even if narration subsequently fails. Generated stories are ignored by Git; add selected stories explicitly if they should be shared. Conversations are not saved. Ollama stores downloaded models in its own model directory, outside this folder.
 
 SmolLM2 is a small model and may repeat itself or produce inconsistent stories. Review the [model card](https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct) and its license before reuse.
+
+Generated WAV and MP3 files in `recordings/` are ignored by Git to prevent accidental commits of large files. Existing tracked recordings remain tracked; use `git add -f` only when intentionally sharing a reviewed recording.
 
 ## Checks
 

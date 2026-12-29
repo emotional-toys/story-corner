@@ -3,3 +3,7 @@ __pycache__/
 .venv/
 .venv-kokoro/
 stories/
+
+# Generated audio can be large; add selected recordings explicitly if needed.
+/recordings/*.wav
+/recordings/*.mp3
