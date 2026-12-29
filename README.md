@@ -6,8 +6,8 @@ A local, early experiment in making gentle, short stories for the full Emotional
 
 | Story | Read | Listen | Narration |
 | --- | --- | --- | --- |
-| Henry the Bear | [Story text](scripts/henry-the-bear.txt) | [Kokoro recording](recordings/henry-the-bear-20261226-124809-2a26eff6.wav) | [Henry workflow](#henry-the-bear-reusable-workflow) |
-| The Star Mouse, by Fredric Brown | [Prepared story text](scripts/star-mouse.txt) | Local recordings are generated separately | [AeonVoice](#the-star-mouse-aeonvoice-character-voices) · [Kokoro](#the-star-mouse-kokoro-character-voices) |
+| Henry the Bear | [Story text](scripts/henry-the-bear.txt) | [Local Kokoro recording](recordings/henry-the-bear-20261226-124809-2a26eff6.wav) · [Website version](https://emotional.toys/stories/henry/henry-the-bear.wav) | [Henry workflow](#henry-the-bear-reusable-workflow) |
+| The Star Mouse, by Fredric Brown | [Prepared story text](scripts/star-mouse.txt) | [Website Kokoro version](https://emotional.toys/stories/star-mouse/star-mouse-kokoro.mp3) · [Website AeonVoice version](https://emotional.toys/stories/star-mouse/star-mouse-aeonvoice.mp3) | [AeonVoice](#the-star-mouse-aeonvoice-character-voices) · [Kokoro](#the-star-mouse-kokoro-character-voices) |
 
 The Star Mouse Kokoro recording needs review and correction for possible omitted words; see its workflow below. Generated recordings are ignored by Git and may not be present in a fresh checkout.
 
