@@ -2,6 +2,15 @@
 
 A local, early experiment in making gentle, short stories for the full Emotional Toys line with SmolLM2. Forest Creature adventures with Rhoda the Fox are one story world; Henry, Letty, Pavie, and future companions belong here too. The story seeds are original starter material and can be edited in `story-seeds.txt`. Generated stories are experiments and should be reviewed before sharing.
 
+## Stories
+
+| Story | Read | Listen | Narration |
+| --- | --- | --- | --- |
+| Henry the Bear | [Story text](scripts/henry-the-bear.txt) | [Kokoro recording](recordings/henry-the-bear-20261226-124809-2a26eff6.wav) | [Henry workflow](#henry-the-bear-reusable-workflow) |
+| The Star Mouse, by Fredric Brown | [Prepared story text](scripts/star-mouse.txt) | Local recordings are generated separately | [AeonVoice](#the-star-mouse-aeonvoice-character-voices) · [Kokoro](#the-star-mouse-kokoro-character-voices) |
+
+The Star Mouse Kokoro recording needs review and correction for possible omitted words; see its workflow below. Generated recordings are ignored by Git and may not be present in a fresh checkout.
+
 ## Run it
 
 Requires Python 3 and [Ollama](https://ollama.com/). Start Ollama if it is not already running:
